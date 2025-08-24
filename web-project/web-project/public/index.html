@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>名单记录</title>
+    <link rel="stylesheet" href="../src/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="filter-bar">
+            <label>服务器筛选：
+                <select id="serverFilter">
+                    <option value="">全部</option>
+                    <option value="诺克萨斯">诺克萨斯</option>
+                    <option value="卡拉曼达">卡拉曼达</option>
+                    <option value="战争学院">战争学院</option>
+                    <option value="雷瑟守备">雷瑟守备</option>
+                    <option value="暗影岛">暗影岛</option>
+                    <option value="艾欧尼亚">艾欧尼亚</option>
+                    <option value="征服之海">征服之海</option>
+                </select>
+            </label>
+            <label>评级筛选：
+                <select id="rateFilter">
+                    <option value="">全部</option>
+                    <option value="畜">畜</option>
+                    <option value="入">入</option>
+                    <option value="劣">劣</option>
+                    <option value="入中之入">入中之入</option>
+                    <option value="灵芝">灵芝</option>
+                    <option value="没那么强">没那么强</option>
+                    <option value="畜中畜">畜中畜</option>
+                    <option value="我也觉得">我也觉得</option>
+                    <option value="先长出脑子再打字">先长出脑子再打字</option>
+                </select>
+            </label>
+            <label>搜索：
+                <input type="text" id="searchInput" placeholder="输入名字、简介等关键词">
+            </label>
+        </div>
+        <table id="listTable">
+            <caption>名单记录</caption>
+            <thead>
+                <tr>
+                    <th>编号</th>
+                    <th>名字</th>
+                    <th>服务器</th>
+                    <th>日期</th>
+                    <th>简介</th>
+                    <th>评级</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 数据行将在这里动态生成 -->
+            </tbody>
+        </table>
+    </div>
+    <script src="../src/main.js"></script>
+</body>
+</html>

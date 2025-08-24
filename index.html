@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <title>名单记录</title>
+    <style>
+        body {
+            font-family: "微软雅黑", Arial, sans-serif;
+            background: linear-gradient(135deg, #e0e7ff 0%, #f9fafb 100%);
+            margin: 0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 32px 24px 24px 24px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        th, td {
+            border: none;
+            padding: 12px 10px;
+            text-align: left;
+        }
+        th {
+            background: #6366f1;
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        caption {
+            font-size: 2em;
+            margin: 10px 0 24px 0;
+            color: #6366f1;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        tbody tr:nth-child(even) {
+            background: #f3f4f6;
+        }
+        tbody tr:hover {
+            background: #e0e7ff;
+            transition: background 0.2s;
+        }
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 28px;
+            align-items: center;
+            width: 100%;
+        }
+        .filter-bar label {
+            font-size: 1.08em;
+            color: #374151;
+        }
+        .filter-bar select, .filter-bar input {
+            padding: 7px 12px;
+            font-size: 1em;
+            border: 1px solid #c7d2fe;
+            border-radius: 6px;
+            margin-left: 6px;
+            background: #f3f4f6;
+            transition: border 0.2s;
+        }
+        .filter-bar select:focus, .filter-bar input:focus {
+            border-color: #6366f1;
+            outline: none;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 12px 4px; }
+            .filter-bar { flex-direction: column; gap: 10px; }
+            caption { font-size: 1.3em; }
+            th, td { padding: 8px 4px; font-size: 0.95em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="filter-bar">
+            <label>服务器筛选：
+                <select id="serverFilter">
+                    <option value="">全部</option>
+                    <option value="诺克萨斯">诺克萨斯</option>
+                    <option value="卡拉曼达">卡拉曼达</option>
+                    <option value="战争学院">战争学院</option>
+                    <option value="雷瑟守备">雷瑟守备</option>
+                    <option value="暗影岛">暗影岛</option>
+                    <option value="艾欧尼亚">艾欧尼亚</option>
+                    <option value="征服之海">征服之海</option>
+                </select>
+            </label>
+            <label>评级筛选：
+                <select id="rateFilter">
+                    <option value="">全部</option>
+                    <option value="畜">畜</option>
+                    <option value="入">入</option>
+                    <option value="劣">劣</option>
+                    <option value="入中之入">入中之入</option>
+                    <option value="灵芝">灵芝</option>
+                    <option value="没那么强">没那么强</option>
+                    <option value="畜中畜">畜中畜</option>
+                    <option value="我也觉得">我也觉得</option>
+                    <option value="先长出脑子再打字">先长出脑子再打字</option>
+                </select>
+            </label>
+            <label>搜索：
+                <input type="text" id="searchInput" placeholder="输入名字、简介等关键词">
+            </label>
+        </div>
+        <table id="listTable">
+            <caption>名单记录</caption>
+            <thead>
+                <tr>
+                    <th>编号</th>
+                    <th>名字</th>
+                    <th>服务器</th>
+                    <th>日期</th>
+                    <th>简介</th>
+                    <th>评级</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>施瓦辛格史泰龙#50399</td><td>诺克萨斯</td><td>2025/8/5</td><td>小法2-9一件套时间点叫出魔抗，下局1-6noc狗运取胜，隔日再遇noc成功缉拿</td><td>畜</td></tr>
+                <tr><td>2</td><td>LO战斗至尊#59253</td><td>卡拉曼达</td><td>2025/8/18</td><td>赵信1-11 与NO.3同局，一声不吭偷偷犯罪</td><td>入</td></tr>
+                <tr><td>3</td><td>Fate不眠夜#32137</td><td>诺克萨斯</td><td>2025/8/18</td><td>拉克丝7-12 场外犬，因id相同而疯狂恶心队友</td><td>畜</td></tr>
+                <tr><td>4</td><td>小麦同学#32708</td><td>战争学院</td><td>2025/8/18</td><td>男枪8-4，8K出伤，丢失厄塔汗 犯下甩锅怪之罪</td><td>畜</td></tr>
+                <tr><td>5</td><td>再说我就送丶#23572</td><td>雷瑟守备</td><td>2025/8/18</td><td>猪女3/5，侧翼开大，不在前排，ad暴死，逃兵</td><td>入</td></tr>
+                <tr><td>6</td><td>夏逼他哥#33033</td><td>卡拉曼达</td><td>2025/8/19</td><td>莫甘娜4/14，4000胜51胜率，疑眼瞎，s3铂金，如今依旧</td><td>畜</td></tr>
+                <tr><td>7</td><td>丿倾城灬永恒#56020</td><td>卡拉曼达</td><td>2025/8/19</td><td>剑圣14/17 但后期狗会玩，特此赦免一半</td><td>入</td></tr>
+                <tr><td>8</td><td>你没钱了她就走了#57213</td><td>战争学院</td><td>2025/8/19</td><td>剑魔8/10 不可看的畜生少爷，一己之力延长30分钟</td><td>劣</td></tr>
+                <tr><td>9</td><td>凌晴TaylorrP丶#26074</td><td>诺克萨斯</td><td>2025/8/19</td><td>石头人 0/7 戒指+戒指打剑姬，被打成傻逼 逃兵惩罚已应用</td><td>入</td></tr>
+                <tr><td>10</td><td>asdasdfdww#70093</td><td>战争学院</td><td>2025/8/19</td><td>男枪 1/8 喜欢帮助石头人 也被打成傻逼</td><td>入</td></tr>
+                <tr><td>11</td><td>我叫MT#57010</td><td>诺克萨斯</td><td>2025/8/19</td><td>大嘴3/16 3个ap出ap 长手打短手 被亚索砍成傻逼 经典名句1都出ap我为什么不能出ap2上路辅助这样选就没想赢</td><td>畜</td></tr>
+                <tr><td>12</td><td>我用AD丶来C#62532</td><td>诺克萨斯</td><td>2025/8/19</td><td>石头人 4/12 3个ap出ap 被阿卡丽，永恩亚索砍成傻逼 见人就r</td><td>入</td></tr>
+                <tr><td>13</td><td>Robin盖中盖#55763</td><td>战争学院</td><td>2025/8/19</td><td>上路维鲁斯 赛前宣言：他都上路大头了 全局沉默一看1/5，大头7/1</td><td>入</td></tr>
+                <tr><td>14</td><td>非一般的拉风m#78887</td><td>卡拉曼达</td><td>2025/8/19</td><td>NOC 1/9 一突，千里关灯见人就飞</td><td>入</td></tr>
+                <tr><td>15</td><td>丨未央gMClark#84248</td><td>诺克萨斯</td><td>2025/8/20</td><td>拉克丝5-12 4带1纯优势局</td><td>入</td></tr>
+                <tr><td>16</td><td>掉打faker#59370</td><td>暗影岛</td><td>2025/8/20</td><td>3/8永恩 ，开局2/0，对线瑟提，开局抓上3/0</td><td>入中之入</td></tr>
+                <tr><td>17</td><td>1个小兵以#82081</td><td>战争学院</td><td>2025/8/21</td><td>莫甘娜 0/6 ，英雄通病</td><td>畜</td></tr>
+                <tr><td>18</td><td>Babytu#45844</td><td>雷瑟守备</td><td>2025/8/21</td><td>乌鸦1/6 ，建议眼科急诊</td><td>入</td></tr>
+                <tr><td>19</td><td>不帅哥哥哥哥哥哥#72647</td><td>雷瑟守备</td><td>2025/8/21</td><td>蒸饭机器人1/10 建议眼科急诊</td><td>入中之入</td></tr>
+                <tr><td>20</td><td>1324门口泡面#84019</td><td>诺克萨斯</td><td>2025/8/21</td><td>诺手 4/9</td><td>入</td></tr>
+                <tr><td>21</td><td>叶盼小雨二十年#68710</td><td>卡拉曼达</td><td>2025/8/21</td><td>石头人5/12 ，辅助，ap，31分钟出伤1.3w</td><td>灵芝</td></tr>
+                <tr><td>22</td><td>Margy小花痴丶#85035</td><td>雷瑟守备</td><td>2025/8/22</td><td>盖伦2/7，20分钟做不出一个大件，被死歌评为人机</td><td>没那么强</td></tr>
+                <tr><td>23</td><td>我坑故我生#51777</td><td>诺克萨斯</td><td>2025/8/22</td><td>光头 3/5 ，来下路收了2个残血</td><td>入</td></tr>
+                <tr><td>24</td><td>Myperfect丶Girl#46373</td><td>诺克萨斯</td><td>2025/8/22</td><td>死歌 4/6，0资源，刷子刷不过瞎子</td><td>入</td></tr>
+                <tr><td>25</td><td>宝庆帅左#24138</td><td>诺克萨斯</td><td>2025/8/22</td><td>火男 4/9</td><td>入</td></tr>
+                <tr><td>26</td><td>我是海鹏呀丶#47317</td><td>战争学院</td><td>2025/8/22</td><td>剑魔4/8</td><td>入</td></tr>
+                <tr><td>27</td><td>天地豪情战#35636</td><td>战争学院</td><td>2025/8/22</td><td>树人0/9，1/3，卡尔玛1/5，3/14，树人0/9，1/4，2/4，4/9 战争学院886级，单双13862场49.5胜率</td><td>畜中畜</td></tr>
+                <tr><td>28</td><td>我真的没有办法呀#22012</td><td>艾欧尼亚</td><td>2025/8/22</td><td>中单破败王，2/9</td><td></td></tr>
+                <tr><td>29</td><td>半缘修道而半缘君#44438</td><td>艾欧尼亚</td><td>2025/8/22</td><td>露露0/8 圣母流</td><td></td></tr>
+                <tr><td>30</td><td>恍恍糊糊#46319</td><td>征服之海</td><td>2025/8/23</td><td>狐狸5/5，e中人</td><td>入</td></tr>
+                <tr><td>31</td><td>琥涯丶摘星小子#67863</td><td>战争学院</td><td>2025/8/23</td><td>永恩3/7 ，r中人，开局2/0，致敬NO16，被NO30评价为不如人机</td><td>我也觉得</td></tr>
+                <tr><td>32</td><td>Yoo丶WL#21291</td><td>诺克萨斯</td><td>2025/8/23</td><td>机器人0/4，q中人，被vn+cat压力</td><td>入</td></tr>
+                <tr><td>33</td><td>骑猪讲的叔#14417</td><td>诺克萨斯</td><td>2025/8/23</td><td>日女 4/14，著名语录 ：我不控 你就摸不到对面吗</td><td>先长出脑子再打字</td></tr>
+                <tr><td>34</td><td>DemonTheSky#61632</td><td>战争学院</td><td>2025/8/23</td><td>光辉2/11，被对面评为封走位封的不错</td><td>入</td></tr>
+                <tr><td>35</td><td>霜落青瓷渡清欢#45613</td><td>诺克萨斯</td><td>2025/8/23</td><td>破败王1/14 ,抓对面纯肉诺手，冰心+反甲</td><td>畜</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <script>
+        const serverFilter = document.getElementById('serverFilter');
+        const rateFilter = document.getElementById('rateFilter');
+        const searchInput = document.getElementById('searchInput');
+        const table = document.getElementById('listTable');
+        const tbody = table.querySelector('tbody');
+
+        function filterTable() {
+            const server = serverFilter.value;
+            const rate = rateFilter.value;
+            const search = searchInput.value.trim().toLowerCase();
+
+            Array.from(tbody.rows).forEach(row => {
+                const cells = row.cells;
+                const serverText = cells[2].textContent;
+                const rateText = cells[5].textContent;
+                const rowText = row.textContent.toLowerCase();
+
+                let show = true;
+                if (server && serverText !== server) show = false;
+                if (rate && rateText !== rate) show = false;
+                if (search && !rowText.includes(search)) show = false;
+
+                row.style.display = show ? '' : 'none';
+            });
+        }
+
+        serverFilter.addEventListener('change', filterTable);
+        rateFilter.addEventListener('change', filterTable);
+        searchInput.addEventListener('input', filterTable);
+    </script>
+</body>
+</html>
